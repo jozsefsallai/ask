@@ -43,6 +43,10 @@ export async function readLine({
 
         // newline control characters
         case "\r": // CR
+          // Win10 + 11 both send CRLF
+          // resulting in two carriage returns being sent
+          // breaking fex subsequent "input" prompts
+          break;
         case "\n": // LF
           if (isRaw) {
             (input as typeof Deno.stdin).setRaw(false);
